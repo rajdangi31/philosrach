@@ -198,9 +198,9 @@ export default function HomePage() {
           {reading.map((b) => (
             <div key={b.title} className="fade-up group mt-6 flex items-end gap-6 sm:gap-10" style={d(1)}>
               <div
-                className={`relative aspect-[2/3] w-[42%] max-w-[15rem] shrink-0 overflow-hidden bg-paper-2 ${coverShadow} transition-transform duration-700 ease-out group-hover:-translate-y-1.5`}
+                className={`w-[42%] max-w-[15rem] shrink-0 overflow-hidden bg-paper-2 ${coverShadow} transition-transform duration-700 ease-out group-hover:-translate-y-1.5`}
               >
-                <Image src={b.cover} alt={`Cover of ${b.title}`} fill sizes="(max-width: 640px) 42vw, 15rem" className="object-cover" />
+                <Image src={b.cover} alt={`Cover of ${b.title}`} sizes="(max-width: 640px) 42vw, 15rem" className="h-auto w-full" />
               </div>
               <div className="pb-2">
                 <p className="font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-[1.1] text-ink">{b.title}</p>
@@ -221,7 +221,7 @@ export default function HomePage() {
                       src={b.cover}
                       alt={`Cover of ${b.title}`}
                       fill
-                      sizes="(max-width: 640px) 44vw, 10rem"
+                      sizes="(max-width: 640px) 44vw, (max-width: 1024px) 30vw, 18rem"
                       className="object-cover"
                     />
                   </div>

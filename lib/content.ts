@@ -1,7 +1,7 @@
 import type { StaticImageData } from "next/image";
 import athenaPreview from "@/assets/Athena.png";
 import caesarCover from "@/assets/Caesar Life of a Colossus.jpg";
-import gebCover from "@/assets/Gödel, Escher, Bach an Eternal Golden Braid.jpg";
+import gebCover from "@/assets/godel-escher-bach.png";
 import gpt2Preview from "@/assets/GPT-2.png";
 import lacanCover from "@/assets/The Lacanian Subject Between Language and Jouissance.jpg";
 import nyxisPreview from "@/assets/nyxis-architecture.png";
@@ -10,7 +10,7 @@ import rocketRidePreview from "@/assets/Rocket-ride-club.png";
 import siddharthaCover from "@/assets/Hermann Hesse Siddharta.jpg";
 import ethicsCover from "@/assets/Nicomachean Ethics.jpg";
 import republicCover from "@/assets/The Republic.jpg";
-import gitaCover from "@/assets/The Bhagavad Gītā.jpg";
+import gitaCover from "@/assets/bhagavad-gita.png";
 import mindWindowImage from "@/assets/What if mind is a window not a source.png";
 import knowItWorksImage from "@/assets/We know it works. We do not know how.png";
 
