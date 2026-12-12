@@ -1,7 +1,6 @@
 import Image from "next/image";
 import angel from "@/about/aboutBG.jpg";
 import portrait from "@/assets/profile.jpg";
-import schoolOfAthens from "@/admin/SchoolOfAthens.jpg";
 import { Chapter, Grain } from "@/components/Chapter";
 import { Correspondence } from "@/components/Correspondence";
 import { Footer } from "@/components/Footer";
@@ -10,7 +9,7 @@ import { Hero } from "@/components/Hero";
 import { Plate } from "@/components/Plate";
 import { Reveal } from "@/components/Reveal";
 import { Works } from "@/components/Works";
-import { essays, experience, finished, inBrief, principles, reading } from "@/lib/content";
+import { essays, experience, finished, iris, reading } from "@/lib/content";
 
 const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 const hairline = "border-ink/[0.13]";
@@ -24,55 +23,44 @@ export default function HomePage() {
       <main id="content">
         <Hero />
 
-        <Chapter
-          id="preface"
-          numeral="I"
-          title="Preface"
-          lede="A few words about myself."
-          dark
-        >
-          <div className="grid grid-cols-1 items-start gap-14 xl:grid-cols-[minmax(0,1fr)_17rem]">
+        <Chapter id="preface" numeral="I" title="About" dark>
+          <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,1fr)_30%]">
             <div className="max-w-measure space-y-6 text-[1.14rem] leading-[1.75]">
-              <p className="fade-up initial" style={d(1)}>
-                I am a student, and I think I always will be. Right now I am studying computer science at the
-                University of Toledo. I like movies, music, and games.
+              <h2 className="fade-up text-[clamp(2.3rem,4vw,3.6rem)] leading-tight">Hi, I’m Raj.</h2>
+              <p className="fade-up" style={d(1)}>
+                I study computer science at the University of Toledo and expect to graduate in 2027.
+                At my internship with Toledo Athletics, I build reporting tools for the marketing team.
               </p>
               <p className="fade-up" style={d(2)}>
-                I think we are at a point where building has become incredibly easy, because of AI. So my current
-                focus is on understanding AI. I also love exchanging ideas, and I think AI should be trained to do
-                the same if we hope to reach a utopia.
+                I wanted to know what happens between typing a sentence into a language model and
+                getting an answer back. So I built{" "}
+                <a className="link underline underline-offset-4" href="#gpt-2">a small version of GPT-2</a>{" "}
+                that learns to predict one character at a time.
               </p>
-              <p className="fade-up" style={d(3)}>If any of this makes sense to you, write to me. I read every message.</p>
+              <p className="fade-up" style={d(3)}>
+                Now I’m curious about what makes an answer useful. When I talk through an idea
+                with a friend, I want them to tell me if I’ve missed something. How do you teach
+                a model when to push back?
+              </p>
+              <p className="fade-up" style={d(4)}>
+                Outside of code, I like movies, music and games. I also{" "}
+                <a className="link underline underline-offset-4" href="#writing">write essays</a>,
+                lately about consciousness and what we can explain.
+              </p>
             </div>
             <Plate
               src={portrait}
               alt="Black and white portrait of Raj Dangi."
-              numeral="I"
-              caption="The author."
               aspect="aspect-[4/5]"
               position="56% 30%"
-              sizes="(max-width: 1280px) 80vw, 17rem"
+              sizes="(max-width: 768px) 80vw, 18rem"
               className="max-w-[20rem] xl:mt-2"
               dark
             />
           </div>
-
-          <dl className={`fade-up mt-20 grid grid-cols-1 border-y ${hairline} sm:grid-cols-2`}>
-            {inBrief.map((item, i) => (
-              <div
-                key={item.label}
-                className={`py-5 sm:px-6 ${i > 0 ? `border-t ${hairline}` : ""} ${i === 1 ? "sm:border-t-0" : ""} ${
-                  i % 2 === 0 ? "sm:pl-0" : `sm:border-l ${hairline}`
-                }`}
-              >
-                <dt className="caps text-[0.8rem] text-rubric">{item.label}</dt>
-                <dd className="mt-1.5 font-display text-[1.3rem] leading-snug text-ink">{item.value}</dd>
-              </div>
-            ))}
-          </dl>
         </Chapter>
 
-        <Chapter id="experience" numeral="II" title="Experience" lede="Where I have worked, and what I did there.">
+        <Chapter id="experience" numeral="II" title="Experience" lede="Work and research">
           <ol className={`border-b ${hairline}`}>
             {experience.map((item) => (
               <li
@@ -106,41 +94,44 @@ export default function HomePage() {
           </ol>
         </Chapter>
 
-        <Chapter id="principles" numeral="III" title="Principles" lede="What I think matters most in a person." dark>
-          <Plate
-            src={schoolOfAthens}
-            alt="Raphael's fresco The School of Athens: philosophers gathered under a great arch."
-            numeral="II"
-            caption="Raphael, The School of Athens. Everyone in it is still arguing."
-            aspect="aspect-[16/9] sm:aspect-[2/1]"
-            position="50% 40%"
-            sizes="(max-width: 1024px) 92vw, 58rem"
-            imageClassName="saturate-[0.82] sepia-[0.12]"
-            dark
-          />
-          <ol className={`mt-16 grid grid-cols-1 border-t ${hairline} md:grid-cols-2`}>
-            {principles.map((p, i) => (
-              <li
-                key={p.title}
-                className={`fade-up border-b ${hairline} py-10 md:py-12 ${i % 2 === 0 ? "md:pr-12" : "md:border-l md:pl-12"}`}
-                style={d(i)}
-              >
-                <p
-                  aria-hidden
-                  className="select-none bg-gradient-to-b -mb-[0.22em] from-ink/[0.2] to-ink/[0.06] bg-clip-text font-display text-[clamp(5rem,8vw,7rem)] font-medium leading-none text-transparent"
-                >
-                  {["I", "II", "III", "IV"][i]}
-                </p>
-                <h3 className="relative mt-1 text-[clamp(1.7rem,2.6vw,2rem)] leading-[1.12]">{p.title}</h3>
-                <p className="mt-4 text-[1.08rem] leading-[1.72]">{p.text}</p>
-              </li>
+        <Chapter id="iris" numeral="III" title="Iris" lede="How far behind is the backup?" dark>
+          <div className="max-w-measure space-y-6 text-[1.15rem] leading-[1.72]">
+            <p className="fade-up initial">
+              In 2025, two classmates and I built Iris. We ran a site on an Arch Linux machine and kept
+              a second copy on an Ubuntu virtual machine. We connected them over Tailscale and
+              used HAProxy to send visitors to the backup if the main site stopped responding.
+            </p>
+            <p className="fade-up">
+              We timed the switch in both directions. Once the main site recovered, it took
+              about two seconds longer to switch back.
+            </p>
+          </div>
+          <figure className={`fade-up my-12 border-y ${hairline} py-8`}>
+            <figcaption className="caps mb-7 text-[0.88rem] text-rubric">Iris · Approximate switching times</figcaption>
+            {iris.timings.map(({ label, seconds }) => (
+              <div key={label} className="mt-5 grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 sm:grid-cols-[10rem_1fr_5rem]">
+                <span>{label}</span>
+                <span aria-hidden className="col-span-2 row-start-2 h-1 bg-white/10 sm:col-span-1 sm:col-start-2 sm:row-start-1">
+                  <span className="block h-full bg-rubric" style={{ width: `${seconds / 5 * 100}%` }} />
+                </span>
+                <span className="lining text-right text-white">{seconds} sec</span>
+              </div>
             ))}
-          </ol>
-          <p className="fade-up mt-14 max-w-measure text-[1.14rem] leading-[1.75]">
-            I think principles, moral values, integrity, and honesty are the most important things for a person, and
-            we should all try to get better at them. There is beauty in each of them. As AI emerges, I believe we
-            should be careful to train the models on these things as well.
-          </p>
+          </figure>
+          <div className="fade-up max-w-measure space-y-6 text-[1.15rem] leading-[1.72]">
+            <p>
+              Three seconds sounds quick. But imagine you save a change a minute before the
+              main site goes down. Would you see it on the backup?
+            </p>
+            <p>
+              Only if the next copy finished before the failure. We copied files every five minutes and the
+              MariaDB database every ten. The backup could respond in seconds
+              and still show you an earlier version of it.
+            </p>
+            <a href={iris.href} className="link inline-block border-b border-rubric pb-1">
+              Read the paper and code on GitHub <span aria-hidden>↗</span>
+            </a>
+          </div>
         </Chapter>
 
         <Works />
@@ -149,7 +140,7 @@ export default function HomePage() {
           id="writing"
           numeral="V"
           title="Writing"
-          lede="Essays on the mind, and on the things we build."
+          lede="Essays"
           dark
           backdrop={
             <div aria-hidden className="absolute inset-0 -z-10">
@@ -201,9 +192,9 @@ export default function HomePage() {
           id="reading"
           numeral="VI"
           title="Reading"
-          lede="What I am reading now, and a few books that stayed with me."
+          lede="On my bookshelf"
         >
-          <p className="caps fade-up text-[0.8rem] text-rubric">On the desk</p>
+          <p className="caps fade-up text-[0.8rem] text-rubric">Reading now</p>
           {reading.map((b) => (
             <div key={b.title} className="fade-up group mt-6 flex items-end gap-6 sm:gap-10" style={d(1)}>
               <div
@@ -219,7 +210,7 @@ export default function HomePage() {
           ))}
 
           <div className={`mt-20 border-t ${hairline} pt-6`}>
-            <p className="caps fade-up text-[0.8rem] text-rubric">Finished, and kept</p>
+            <p className="caps fade-up text-[0.8rem] text-rubric">Finished</p>
             <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-x-10">
               {finished.map((b, i) => (
                 <li key={b.title} className="fade-up group" style={d(i)}>
@@ -245,8 +236,8 @@ export default function HomePage() {
         <Chapter
           id="correspondence"
           numeral="VII"
-          title="Correspondence"
-          lede="For work, research, or a good book recommendation."
+          title="Contact"
+          lede="Get in touch"
           dark
           backdrop={
             <div aria-hidden className="absolute inset-0 -z-10">
@@ -264,6 +255,10 @@ export default function HomePage() {
             </div>
           }
         >
+          <p className="fade-up mb-8 max-w-measure">
+            Email me about a project, a research question or something I wrote.
+            If you’ve read a book you think I’d like, send me the title.
+          </p>
           <Correspondence />
         </Chapter>
       </main>

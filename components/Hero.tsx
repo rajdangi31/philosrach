@@ -64,6 +64,7 @@ export function Hero() {
 
   return (
     <section
+      id="top"
       ref={ref}
       className="relative flex min-h-[100svh] flex-col items-center overflow-hidden px-6 pb-8 pt-24 text-center"
       style={{ "--p": 0 } as React.CSSProperties}
@@ -76,7 +77,7 @@ export function Hero() {
         <div
           role="img"
           aria-label="The hands of God and Adam from Michelangelo's Creation of Adam, drawing closer as the page scrolls."
-          className="hero-in relative mt-[clamp(1rem,4vh,2.5rem)] aspect-[612/408] w-[min(560px,82vw,62svh)]"
+          className="hero-in relative my-[-1vh] aspect-[612/408] w-[min(560px,82vw,55svh)]"
           style={{ "--d": 1 } as React.CSSProperties}
         >
           {hand("left")}
@@ -92,12 +93,17 @@ export function Hero() {
         </div>
 
         <h1
-          className="hero-in mt-[clamp(0.5rem,2vh,1.5rem)] font-display text-[clamp(3.4rem,min(11.5vw,15svh),9.2rem)] font-medium uppercase leading-[0.9] tracking-[0.1em] text-ink"
+          className="hero-in mt-0 font-display text-[clamp(2.5rem,min(13.8vw,15svh),9.2rem)] font-medium uppercase leading-[0.9] tracking-[0.1em] text-ink"
           style={{ "--d": 2 } as React.CSSProperties}
         >
           Raj Dangi
         </h1>
-
+        <nav aria-label="Shortcuts" className="hero-in mt-8 flex flex-wrap justify-center gap-x-4 gap-y-2 text-[clamp(1rem,4.8vw,1.15rem)] italic sm:gap-x-10 sm:text-[1.3rem]" style={{ "--d": 3 } as React.CSSProperties}>
+          <a className="link" href="#experience">Experience</a>
+          <a className="link" href="#iris">Projects</a>
+          <a className="link" href="#writing">Writing</a>
+          <a className="link" href="#correspondence">Contact</a>
+        </nav>
       </div>
 
       <a
@@ -105,7 +111,7 @@ export function Hero() {
         className="hero-in caps group mt-[clamp(1.5rem,4vh,2.5rem)] flex shrink-0 flex-col items-center gap-3 text-[0.85rem] text-ink-3 transition-colors hover:text-rubric"
         style={{ "--d": 5 } as React.CSSProperties}
       >
-        Begin
+        About me
         <span aria-hidden className="block h-10 w-px origin-top bg-current transition-transform duration-500 group-hover:scale-y-125" />
       </a>
     </section>

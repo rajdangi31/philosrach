@@ -96,8 +96,8 @@ export function Header({ home = true }: { home?: boolean }) {
             Close
           </button>
         </div>
-        <div className="flex flex-1 items-center justify-center overflow-y-auto px-6 pb-16">
-          <div className="w-full max-w-xl">
+        <div className="flex min-h-0 flex-1 justify-center overflow-y-auto px-6 pb-16">
+          <div className="my-auto w-full max-w-xl">
             <p className="caps mb-10 text-center text-sm text-rubric">Contents</p>
             <ol>
               {chapters.map((c, i) => (

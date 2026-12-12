@@ -4,19 +4,19 @@ import { ChapterLabel, ChapterRule, Lede } from "./Chapter";
 
 export function Works() {
   return (
-    <section id="works" aria-label="Selected Works" className="scroll-mt-16 px-6 sm:px-10">
+    <section id="works" aria-label="Projects" className="scroll-mt-16 px-6 sm:px-10">
       <div className="mx-auto max-w-page">
         <ChapterRule />
         <div className="grid grid-cols-1 gap-12 py-24 lg:grid-cols-[13rem_1fr] lg:gap-20 lg:py-36">
           <div className="fade-up lg:sticky lg:top-28 lg:self-start">
-            <ChapterLabel numeral="IV" title="Selected Works" />
+            <ChapterLabel numeral="IV" title="Projects" />
           </div>
 
           <div className="min-w-0">
-            <Lede>Things I have built.</Lede>
+            <Lede>Models, apps and simulations</Lede>
             <ol className="mt-14 border-b border-ink/[0.13]">
               {works.map((w, i) => (
-                <li key={w.title} className="fade-up border-t border-ink/[0.13]">
+                <li key={w.title} id={w.id} className="fade-up scroll-mt-20 border-t border-ink/[0.13]">
                   <a
                     href={w.href}
                     target="_blank"

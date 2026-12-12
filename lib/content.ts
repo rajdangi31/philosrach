@@ -3,7 +3,6 @@ import athenaPreview from "@/assets/Athena.png";
 import caesarCover from "@/assets/Caesar Life of a Colossus.jpg";
 import gebCover from "@/assets/Gödel, Escher, Bach an Eternal Golden Braid.jpg";
 import gpt2Preview from "@/assets/GPT-2.png";
-import irisLampPreview from "@/assets/Iris-Lamp.png";
 import lacanCover from "@/assets/The Lacanian Subject Between Language and Jouissance.jpg";
 import nyxisPreview from "@/assets/nyxis-architecture.png";
 import takeAPeekPreview from "@/assets/takeApeek.png";
@@ -19,7 +18,7 @@ export const site = {
   name: "Raj Dangi",
   url: "https://philosrach.com",
   description:
-    "Raj Dangi studies computer science at the University of Toledo. Experience, selected work, essays, and a reading list.",
+    "Raj Dangi studies computer science at the University of Toledo. Projects in web reliability and machine learning, essays on consciousness, and a reading list.",
   email: "rach.dev0731@gmail.com",
 };
 
@@ -32,21 +31,14 @@ export const socials = [
 ] as const;
 
 export const chapters = [
-  { id: "preface", numeral: "I", title: "Preface" },
+  { id: "preface", numeral: "I", title: "About" },
   { id: "experience", numeral: "II", title: "Experience" },
-  { id: "principles", numeral: "III", title: "Principles" },
-  { id: "works", numeral: "IV", title: "Selected Works" },
+  { id: "iris", numeral: "III", title: "Iris case study" },
+  { id: "works", numeral: "IV", title: "More projects" },
   { id: "writing", numeral: "V", title: "Writing" },
   { id: "reading", numeral: "VI", title: "Reading" },
-  { id: "correspondence", numeral: "VII", title: "Correspondence" },
+  { id: "correspondence", numeral: "VII", title: "Contact" },
 ] as const;
-
-export const inBrief = [
-  { label: "Studying", value: "B.S. Computer Science, University of Toledo, 2027" },
-  { label: "Working", value: "Sports analytics & data science, UToledo Athletics" },
-  { label: "Research", value: "High-availability systems, ISDFS 2026" },
-  { label: "Based in", value: "Toledo, Ohio" },
-];
 
 export type Experience = {
   period: string;
@@ -63,40 +55,34 @@ export const experience: Experience[] = [
     role: "Sports Analytics & Data Science Intern",
     org: "University of Toledo Athletics",
     current: true,
-    text: "I build internal reporting tools for the Athletics marketing team and keep the data behind them accurate and up to date.",
+    text: "I work with the Athletics marketing team to turn recurring questions into reports. I also maintain the process that keeps the underlying data up to date.",
     tags: ["Analytics", "Data engineering", "Reporting"],
   },
   {
     period: "2025 – 2026",
     role: "First Author, Systems Research",
     org: "University of Toledo · ISDFS 2026",
-    text: "With two classmates I designed Iris, a two-node web stack that switches to a backup server when the main one fails, in about three seconds. The paper was accepted for oral presentation at ISDFS 2026.",
+    text: "Two classmates and I built Iris to test how quickly a backup server could take over. I was first author on our paper, which ISDFS 2026 accepted for oral presentation.",
     tags: ["Linux", "HAProxy", "Networking"],
   },
   {
     period: "2025 – April 2026",
     role: "Software Developer",
     org: "Batting Cleanup · civic tech",
-    text: "I built the software for a volunteer cleanup program, including a QR-code reporting system that replaced manual tracking.",
+    text: "I replaced manual cleanup logs with a QR code volunteers could scan to file a report in under five seconds. I used PostHog to find where people got stuck.",
     tags: ["TypeScript", "Product", "Analytics"],
   },
   {
     period: "2025",
     role: "AWS DeepRacer Competitor",
     org: "University of Toledo",
-    text: "Placed in the top five of more than sixty by writing reward functions for reinforcement-learning models.",
+    text: "I wrote reward functions to teach a simulated car to race. I finished in the top five out of more than 60 competitors.",
     tags: ["Reinforcement learning"],
   },
 ];
 
-export const principles = [
-  { title: "Principles", text: "Knowing what I stand for, and acting on it." },
-  { title: "Moral values", text: "Treating people well, whether or not anyone is watching." },
-  { title: "Integrity", text: "Doing what I said I would do." },
-  { title: "Honesty", text: "Saying what is true, including when I do not know." },
-];
-
 export type Work = {
+  id?: string;
   title: string;
   year: string;
   medium: string;
@@ -105,20 +91,21 @@ export type Work = {
   image?: StaticImageData;
 };
 
+export const iris = {
+  href: "https://github.com/rajdangi31/iris-lamp",
+  timings: [
+    { label: "Switch to backup", seconds: 3 },
+    { label: "Return to primary", seconds: 5 },
+  ],
+};
+
 export const works: Work[] = [
   {
-    title: "Iris",
-    year: "2025",
-    medium: "Systems · HAProxy, Tailscale, MariaDB",
-    text: "A two-node web stack that keeps a site online by switching to a backup server when the main one fails.",
-    href: "https://github.com/rajdangi31/iris-lamp",
-    image: irisLampPreview,
-  },
-  {
+    id: "gpt-2",
     title: "GPT-2 from Scratch",
     year: "2025",
     medium: "Machine learning · PyTorch",
-    text: "A GPT-2 style language model written from scratch in PyTorch, including the tokenizer and training loop.",
+    text: "I wrote a character tokenizer, the attention mechanism and the training loop for a small language model in PyTorch.",
     href: "https://github.com/rajdangi31/GPT-2",
     image: gpt2Preview,
   },
@@ -126,7 +113,7 @@ export const works: Work[] = [
     title: "NYXIS",
     year: "2026",
     medium: "Product · React Native, Supabase",
-    text: "A productivity app that turns personal goals into AI-generated quests and tracks progress over time.",
+    text: "Set a goal and the app generates quests. You can submit proof of each quest and see how completing or missing it changes your stats.",
     href: "https://github.com/rajdangi31/NYXIS",
     image: nyxisPreview,
   },
@@ -142,7 +129,7 @@ export const works: Work[] = [
     title: "TakeApeek",
     year: "2025",
     medium: "Product · React, Supabase",
-    text: "A social app for sharing posts and talking in threads, with real-time updates.",
+    text: "A social feed where friends can share photos, reply in threads and see new comments as they come in.",
     href: "https://github.com/rajdangi31/takeApeek",
     image: takeAPeekPreview,
   },
@@ -150,7 +137,7 @@ export const works: Work[] = [
     title: "Athena",
     year: "2026",
     medium: "Machine learning · Flask, OpenRouter",
-    text: "An AI companion for journaling and reflection.",
+    text: "A journal in the form of a conversation with a chatbot.",
     href: "https://github.com/rajdangi31/Athena",
     image: athenaPreview,
   },
@@ -158,7 +145,7 @@ export const works: Work[] = [
     title: "EvolutionLab",
     year: "2026",
     medium: "Machine learning · Python",
-    text: "A comparison of evolutionary agents and Q-learning agents in a simple food-finding simulation.",
+    text: "Two groups of agents search for food in a simulation. One evolves over generations and the other learns through Q-learning.",
     href: "https://github.com/rajdangi31/EvolutionLab",
   },
 ];
@@ -167,14 +154,14 @@ export const essays = [
   {
     date: "April 2026",
     title: "What If Mind Is a Window, Not a Source?",
-    text: "Whether consciousness creates reality or reveals it, and what changes if the mind is more receiver than origin.",
+    text: "What would change about the way we understand perception if the brain received consciousness the way a radio picks up a signal?",
     href: "https://medium.com/@rach.dev0731/what-if-mind-is-a-window-not-a-source-a4e72b95df88",
     image: mindWindowImage,
   },
   {
     date: "April 2026",
     title: "We Know It Works. We Don’t Know Why.",
-    text: "Our power to do now outpaces our knowledge of why, and that gap may define our time.",
+    text: "How much do we need to understand a tool before we’re willing to rely on it?",
     href: "https://medium.com/@rach.dev0731/we-know-it-works-we-dont-know-why-27ea3f4fbcae",
     image: knowItWorksImage,
   },
