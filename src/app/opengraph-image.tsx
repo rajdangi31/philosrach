@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Raj Dangi: I like to make stuff, play with stuff, and break stuff until I understand it.";
+export const alt = "Raj Dangi · Computer Science · University of Toledo";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
