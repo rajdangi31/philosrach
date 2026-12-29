@@ -2,120 +2,95 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PrintButton } from "@/components/PrintButton";
-import { skills } from "@/lib/content";
+import styles from "./resume.module.css";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description:
-    "Résumé of Raj Dangi: computer science at the University of Toledo, data and reporting, systems research, and AI projects.",
+  description: "Raj Dangi’s education, software development and data science experience, systems research, and projects.",
 };
 
 type Entry = {
   title: string;
-  org?: string;
-  meta: string;
-  link?: { href: string; label: string };
+  detail: string;
+  dates: string;
+  repo?: string;
   bullets: string[];
 };
 
 const experience: Entry[] = [
   {
     title: "Sports Analytics & Data Science Intern",
-    org: "University of Toledo Athletics",
-    meta: "2026",
+    detail: "University of Toledo Athletics",
+    dates: "2026 – Present",
     bullets: [
-      "Build internal reporting tools for the Athletics marketing team.",
-      "Maintain the data process behind the reports so they stay accurate and up to date.",
-      "Work with staff to turn their recurring questions into reports.",
+      "Build Looker Studio reports and a web dashboard so marketing staff can compare ticket sales, email engagement, and ad spending across campaigns.",
+      "Maintain data exports and check how reporting filters affect ticket sales totals before staff use the figures.",
     ],
   },
   {
     title: "Software Developer",
-    org: "Batting Cleanup (Civic-Tech Initiative)",
-    meta: "Aug 2025 – Apr 2026",
+    detail: "Batting Cleanup",
+    dates: "Aug 2025 – Apr 2026",
     bullets: [
-      "Built a QR-code reporting system that replaced manual tracking and cut each submission to under 5 seconds.",
-      "Added usage analytics with PostHog to find where the app was slow or confusing.",
-    ],
-  },
-  {
-    title: "Amazon DeepRacer Competitor",
-    org: "University of Toledo",
-    meta: "Jan 2025",
-    bullets: [
-      "Placed in the top 5 of 60+ participants by writing reward functions for reinforcement-learning models on AWS.",
+      "Replaced manual cleanup logs with a TypeScript app that lets volunteers scan a QR code and submit a report in under 5 seconds.",
+      "Tracked reporting steps in PostHog to identify where volunteers slowed down or got stuck.",
     ],
   },
 ];
 
 const projects: Entry[] = [
   {
-    title: "Iris: High-Availability Web Stack",
-    meta: "HAProxy, Linux, Tailscale",
-    link: { href: "https://github.com/rajdangi31/iris-lamp", label: "github.com/rajdangi31/iris-lamp" },
+    title: "Iris High-Availability Web Stack",
+    detail: "Linux, HAProxy, Tailscale, MySQL",
+    dates: "2025 – 2026",
+    repo: "iris-lamp",
     bullets: [
-      "Designed a two-node web stack that switches to a backup server when the main one fails. First-author paper accepted for oral presentation at ISDFS 2026.",
-      "Measured about 3 s to fail over and 5 s to fail back, with almost no added latency. Servers connect over Tailscale and sync with rsync and mysqldump.",
+      "Worked with two classmates to build a two-server web stack. Used HAProxy for automatic failover, rsync for files, and mysqldump for database backups.",
+      "Measured about 3 seconds to switch to the backup and 5 seconds to return to the primary server.",
+      "First author of a paper on failover performance accepted for oral presentation at ISDFS 2026.",
     ],
   },
   {
-    title: "NYXIS: AI Productivity App",
-    meta: "PostgreSQL, TypeScript, Supabase",
-    link: { href: "https://github.com/rajdangi31/NYXIS", label: "github.com/rajdangi31/NYXIS" },
+    title: "NYXIS Goal Tracker",
+    detail: "React Native, TypeScript, Supabase, PostgreSQL",
+    dates: "2026",
+    repo: "NYXIS",
     bullets: [
-      "Built a productivity app that turns personal goals into AI-generated quests and tracks progress over time, backed by PostgreSQL.",
+      "Used Supabase Edge Functions to turn personal goals into AI-generated tasks. Built a mobile workflow for users to submit proof of completion and track progress.",
     ],
   },
   {
-    title: "GPT-2 Transformer from Scratch",
-    meta: "PyTorch, Transformers",
-    link: { href: "https://github.com/rajdangi31/GPT-2", label: "github.com/rajdangi31/GPT-2" },
+    title: "Language Model Based on GPT-2",
+    detail: "Python, PyTorch",
+    dates: "2025",
+    repo: "GPT-2",
     bullets: [
-      "Wrote a GPT-2 style language model from scratch, including attention, the tokenizer, and the training loop.",
+      "Implemented a character tokenizer, causal self-attention, and a training loop from scratch to train a transformer to predict the next character in a sequence.",
     ],
   },
   {
-    title: "TakeAPeek: Social App",
-    meta: "React, Supabase",
-    link: { href: "https://github.com/rajdangi31/takeApeek", label: "github.com/rajdangi31/takeApeek" },
+    title: "TakeAPeek Social Network",
+    detail: "React, TypeScript, Supabase",
+    dates: "2025",
+    repo: "takeApeek",
     bullets: [
-      "Built a social app for sharing posts, with sign-in, real-time updates, and push notifications.",
+      "Built a real-time feed with photo uploads and threaded comments. Used Supabase Auth and PostgreSQL row-level security to control access to user data.",
     ],
   },
 ];
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-[9rem_1fr] sm:gap-10 print:mt-3 print:block">
-      <h2 className="caps pt-1 text-[0.85rem] font-normal text-rubric print:mb-1.5 print:border-b print:border-rule print:pb-1 print:text-[0.95rem]">
-        {title}
-      </h2>
-      <div className="min-w-0">{children}</div>
-    </section>
-  );
-}
-
 function Item({ entry }: { entry: Entry }) {
   return (
-    <article className="avoid-break mb-7 last:mb-0 print:mb-2">
-      <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 print:flex-row print:items-baseline print:justify-between">
-        <h3 className="font-display text-[1.3rem] font-semibold leading-tight text-ink print:text-[1.15rem]">
-          {entry.title}
-          {entry.org ? <span className="font-normal italic text-ink-2"> · {entry.org}</span> : null}
+    <article className="avoid-break">
+      <div className={styles.row}>
+        <h3>
+          {entry.repo ? <a href={`https://github.com/rajdangi31/${entry.repo}`}>{entry.title}</a> : entry.title}
+          <span> | {entry.detail}</span>
         </h3>
-        <p className="lining shrink-0 text-[0.9rem] text-ink-3 print:text-[0.85rem]">{entry.meta}</p>
+        <span>{entry.dates}</span>
       </div>
-      {entry.link ? (
-        <a href={entry.link.href} target="_blank" rel="noopener noreferrer" className="link text-[0.88rem] text-ink-3 print:text-[0.8rem]">
-          {entry.link.label}
-        </a>
-      ) : null}
-      <ul className="mt-2 space-y-1.5 text-[1.02rem] leading-[1.6] print:mt-1 print:space-y-0.5 print:text-[0.98rem] print:leading-[1.38]">
-        {entry.bullets.map((b) => (
-          <li key={b} className="relative pl-5 before:absolute before:left-0 before:text-rubric before:content-['–']">
-            {b}
-          </li>
-        ))}
+      <ul>
+        {entry.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
       </ul>
     </article>
   );
@@ -125,73 +100,54 @@ export default function ResumePage() {
   return (
     <>
       <Header home={false} />
-      <main id="content" className="px-6 pb-24 pt-32 sm:px-10 print:p-0">
-        <div className="mx-auto max-w-[56rem] print:max-w-none">
-          <div className="no-print mb-16 flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-5">
-            <p className="caps text-[0.9rem] text-ink-3">Appendix · Résumé</p>
-            <div className="flex items-center gap-7">
-              <PrintButton />
+      <main id="content" className="mx-auto max-w-[58rem] px-3 pb-20 pt-28 sm:px-8 print:max-w-none print:p-0">
+        <div className="no-print mb-4 flex items-center justify-end gap-6">
+          <PrintButton />
+          <a className="rounded bg-ink px-4 py-2 font-sans text-sm text-paper" href="/Resume.pdf" download="Raj-Dangi-Resume.pdf">
+            Download PDF
+          </a>
+        </div>
+        <div className={styles.resume}>
+          <header>
+            <h1>Raj Dangi</h1>
+            <div className={styles.contact}>
+              <a href="mailto:raj.dangi@rockets.utoledo.edu">raj.dangi@rockets.utoledo.edu</a>
+              <a href="https://philosrach.com">philosrach.com</a>
+              <a href="https://www.linkedin.com/in/rajdangi01/">linkedin.com/in/rajdangi01</a>
+              <a href="https://github.com/rajdangi31">github.com/rajdangi31</a>
             </div>
-          </div>
-
-          <header className="text-center">
-            <h1 className="font-display text-[clamp(2.6rem,6vw,4rem)] font-medium uppercase leading-none tracking-[0.1em] text-ink print:text-[2.1rem]">
-              Raj Dangi
-            </h1>
-            <p className="mt-5 text-[0.98rem] text-ink-2 print:mt-2 print:text-[0.95rem]">
-              <a className="link" href="mailto:raj.dangi@rockets.utoledo.edu">raj.dangi@rockets.utoledo.edu</a>
-              <span className="mx-2 text-rubric">·</span>
-              <a className="link" href="https://philosrach.com">philosrach.com</a>
-              <span className="mx-2 text-rubric">·</span>
-              <a className="link" href="https://www.linkedin.com/in/rajdangi01/">linkedin.com/in/rajdangi01</a>
-              <span className="mx-2 text-rubric">·</span>
-              <a className="link" href="https://github.com/rajdangi31">github.com/rajdangi31</a>
-            </p>
           </header>
-
-          <Section title="Summary">
-            <p className="text-[1.05rem] leading-[1.65] print:text-[0.98rem] print:leading-[1.4]">
-              Computer science student at the University of Toledo. I work on data and reporting, build web
-              systems, and am currently focused on understanding AI. First-author paper on high-availability web
-              systems accepted for oral presentation at ISDFS 2026.
-            </p>
-          </Section>
-
-          <Section title="Education">
-            <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between print:flex-row print:justify-between">
-              <h3 className="font-display text-[1.3rem] font-semibold text-ink print:text-[1.15rem]">
-                University of Toledo<span className="font-normal italic text-ink-2"> · B.S. Computer Science</span>
-              </h3>
-              <p className="lining text-[0.9rem] text-ink-3 print:text-[0.85rem]">Aug 2023 – May 2027</p>
+          <section>
+            <h2>Education</h2>
+            <div className={styles.row}>
+              <h3>University of Toledo <span>| Toledo, OH</span></h3>
+              <span>Expected May 2027</span>
             </div>
-            <p className="mt-1 text-[1rem] leading-[1.6] print:text-[0.95rem]">
-              <span className="italic text-ink-3">Relevant coursework:</span> Computer Architecture, Operating
-              Systems, Data Communications, Network Security, Data Structures.
-            </p>
-          </Section>
-
-          <Section title="Experience">
-            {experience.map((e) => (
-              <Item key={e.title} entry={e} />
-            ))}
-          </Section>
-
-          <Section title="Projects">
-            {projects.map((e) => (
-              <Item key={e.title} entry={e} />
-            ))}
-          </Section>
-
-          <Section title="Skills">
-            <dl className="space-y-1.5 text-[1.02rem] leading-[1.55] print:space-y-0.5 print:text-[0.96rem] print:leading-[1.38]">
-              {skills.map((s) => (
-                <div key={s.label} className="grid grid-cols-1 sm:grid-cols-[7rem_1fr] sm:gap-4 print:grid-cols-[7rem_1fr] print:gap-3">
-                  <dt className="font-display font-semibold text-ink">{s.label}</dt>
-                  <dd>{s.items}</dd>
-                </div>
-              ))}
-            </dl>
-          </Section>
+            <p>Bachelor of Science in Computer Science</p>
+            <p className="text-balance">Completed coursework: Data Structures, Algorithms, <span className="whitespace-nowrap">Operating Systems</span>, Computer Architecture, Computer Networks, Network Security</p>
+          </section>
+          <section>
+            <h2>Experience</h2>
+            {experience.map((entry) => <Item key={entry.title} entry={entry} />)}
+          </section>
+          <section>
+            <h2>Projects</h2>
+            {projects.map((entry) => <Item key={entry.title} entry={entry} />)}
+          </section>
+          <section>
+            <h2>Technical Skills</h2>
+            <p><strong>Languages:</strong> Python, TypeScript, JavaScript, SQL, C, C++, Java</p>
+            <p><strong>Web and data:</strong> React, React Native, PostgreSQL, MySQL, Supabase, Looker Studio, PostHog</p>
+            <p><strong>Systems and machine learning:</strong> Linux, Git, Docker, HAProxy, Tailscale, PyTorch, AWS DeepRacer</p>
+          </section>
+          <section>
+            <h2>Competitions</h2>
+            <div className={styles.row}>
+              <h3>AWS DeepRacer <span>| University of Toledo</span></h3>
+              <span>Jan 2025</span>
+            </div>
+            <p>Placed in the top 5 of 60+ competitors by writing reward functions to train a simulated race car.</p>
+          </section>
         </div>
       </main>
       <Footer />
